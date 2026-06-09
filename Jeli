@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Integration Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+    }
+    .box {
+        background: white;
+        padding: 20px;
+        max-width: 500px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        font-size: 16px;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 5px;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    .result {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Integration Calculator</h2>
+
+    <label>Function f(x):</label>
+    <input id="func" value="x*x + 2*x + 1">
+
+    <label>Lower limit (a):</label>
+    <input id="a" value="0">
+
+    <label>Upper limit (b):</label>
+    <input id="b" value="5">
+
+    <label>Steps (accuracy):</label>
+    <input id="n" value="1000">
+
+    <button onclick="integrate()">Calculate</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function f(x, expr) {
+    return Function("x", "return " + expr)(x);
+}
+
+function integrate() {
+    let expr = document.getElementById("func").value;
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let n = parseInt(document.getElementById("n").value);
+
+    let h = (b - a) / n;
+    let sum = 0;
+
+    for (let i = 0; i < n; i++) {
+        let x1 = a + i * h;
+        let x2 = a + (i + 1) * h;
+
+        let y1 = f(x1, expr);
+        let y2 = f(x2, expr);
+
+        sum += (y1 + y2) * h / 2;
+    }
+
+    document.getElementById("output").innerHTML =
+        "Approximate Integral = " + sum.toFixed(6);
+}
+</script>
+
+</body>
+</html>
